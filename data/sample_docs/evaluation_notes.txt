@@ -1,0 +1,6 @@
+RAG evaluation should measure both retrieval and generation. Retrieval hit rate checks whether
+at least one expected source appears in the top-k retrieved passages. Answer token F1 compares
+the overlap between generated answer tokens and reference answer tokens using precision and
+recall. These lightweight metrics are useful for a small baseline, but they do not fully measure
+factual correctness, completeness, or semantic equivalence. Human review or a carefully
+validated model-based judge can provide additional insight.

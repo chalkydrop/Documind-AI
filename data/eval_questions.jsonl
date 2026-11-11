@@ -1,0 +1,3 @@
+{"question": "What are the main stages of a typical RAG pipeline?", "reference_answer": "Document loading, text chunking, embedding creation, similarity search, and answer generation.", "expected_sources": ["rag_basics.txt"]}
+{"question": "What does retrieval hit rate measure?", "reference_answer": "It checks whether at least one expected source appears in the top-k retrieved passages.", "expected_sources": ["evaluation_notes.txt"]}
+{"question": "Does RAG guarantee correct answers?", "reference_answer": "No. RAG can reduce unsupported answers but does not guarantee correctness.", "expected_sources": ["rag_basics.txt"]}

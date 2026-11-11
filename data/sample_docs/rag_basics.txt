@@ -1,0 +1,12 @@
+Retrieval-Augmented Generation (RAG) combines information retrieval with text generation.
+A RAG system first searches a knowledge collection for relevant passages. It then adds
+those passages to the prompt sent to a language model. This helps the model answer using
+specific external information instead of relying only on its training data.
+
+A typical RAG pipeline has five stages: document loading, text chunking, embedding creation,
+similarity search, and answer generation. Embeddings represent text as numeric vectors.
+Similarity search compares the question vector with document vectors, often using cosine
+similarity. Chunk overlap can preserve context that crosses chunk boundaries.
+
+RAG can reduce unsupported answers, but it does not guarantee correctness. Retrieval quality,
+document quality, chunk size, prompt design, and evaluation all affect system performance.
