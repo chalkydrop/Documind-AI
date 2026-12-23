@@ -17,11 +17,11 @@ st.set_page_config(page_title="DocuMind AI", page_icon="📚", layout="wide")
 st.title("📚 DocuMind AI")
 st.caption("Ask questions over your documents using Retrieval-Augmented Generation.")
 
-@st.cache_resource
-def get_engine():
-    return RAGEngine()
+# Create a separate RAG engine for each user session
+if "rag_engine" not in st.session_state:
+    st.session_state.rag_engine = RAGEngine()
 
-engine = get_engine()
+engine = st.session_state.rag_engine
 
 with st.sidebar:
     st.header("1. Add documents")
