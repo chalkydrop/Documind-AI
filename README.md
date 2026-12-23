@@ -47,8 +47,8 @@ Question embedding -> Top-k similarity search
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/<your-username>/documind-ai.git
-cd documind-ai
+git clone https://github.com/chalkydrop/Documind-AI.git
+cd Documind-AI
 ```
 
 ### 2. Create and activate a virtual environment
@@ -79,7 +79,7 @@ Copy `.env.example` to `.env`, then add your OpenAI API key:
 OPENAI_API_KEY=your_openai_api_key_here
 ```
 
-Do not commit `.env` or share your API key. The app and evaluation script load `.env` automatically. Do not commit `.env` or share your API key.
+Do not commit `.env` or share your API key. The app and evaluation script load `.env` automatically.
 
 ### 5. Run the app
 
@@ -174,4 +174,5 @@ You can change the model names and chunking settings in `rag.py`.
 
 ## License
 
-MIT — add a `LICENSE` file if you plan to distribute this project publicly.
+This project is licensed under the MIT License.
+See the [LICENSE](LICENSE) file for details.
