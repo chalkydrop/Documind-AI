@@ -123,3 +123,52 @@ class RAGEngine:
             ],
         )
         return {"answer": response.choices[0].message.content or "", "sources": sources}
+from types import SimpleNamespace
+
+import numpy as np
+
+from rag import Chunk, RAGEngine
+
+
+class FakeEmbeddings:
+    def create(self, model, input):
+        return SimpleNamespace(
+            data=[
+                SimpleNamespace(embedding=[1.0, 0.0])
+                for _ in input
+            ]
+        )
+
+
+class FakeClient:
+    def __init__(self):
+        self.embeddings = FakeEmbeddings()
+
+
+def test_retrieve_returns_most_relevant_chunks():
+    engine = RAGEngine(client=FakeClient())
+
+    engine.chunks = [
+        Chunk(
+            source="document1.txt",
+            text="Python is a programming language.",
+            embedding=np.array([1.0, 0.0], dtype=np.float32)
+        ),
+        Chunk(
+            source="document2.txt",
+            text="The weather is sunny today.",
+            embedding=np.array([0.0, 1.0], dtype=np.float32)
+        ),
+        Chunk(
+            source="document3.txt",
+            text="Python supports machine learning.",
+            embedding=np.array([0.9, 0.1], dtype=np.float32)
+        )
+    ]
+
+    results = engine.retrieve("What is Python?", top_k=2)
+
+    assert len(results) == 2
+    assert results[0]["source"] == "document1.txt"
+    assert results[1]["source"] == "document3.txt"
+    assert results[0]["score"] > results[1]["score"]
