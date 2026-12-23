@@ -1,21 +1,24 @@
-from dotenv import load_dotenv
-
-load_dotenv()
-
 import tempfile
 from pathlib import Path
 
 import streamlit as st
 from dotenv import load_dotenv
-
-load_dotenv()
 from pypdf import PdfReader
 
 from rag import RAGEngine
 
-st.set_page_config(page_title="DocuMind AI", page_icon="📚", layout="wide")
+load_dotenv()
+
+st.set_page_config(
+    page_title="DocuMind AI",
+    page_icon="📚",
+    layout="wide"
+)
+
 st.title("📚 DocuMind AI")
-st.caption("Ask questions over your documents using Retrieval-Augmented Generation.")
+st.caption(
+    "Ask questions over your documents using Retrieval-Augmented Generation."
+)
 
 # Create a separate RAG engine for each user session
 if "rag_engine" not in st.session_state:
